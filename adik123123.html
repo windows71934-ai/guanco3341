@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 9 Planets</title>
+   google-site-verification: <google456523a59d500f2a class="html"></google456523a59d500f2a>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* --- Base Body --- */
+    body {
+      background-color: #0a0a1a;
+      color: #f0f0f0;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* --- Stars Background (i just used css gradients lol) --- */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, white, transparent),
+        radial-gradient(1px 1px at 30% 60%, white, transparent),
+        radial-gradient(1px 1px at 50% 10%, white, transparent),
+        radial-gradient(1px 1px at 70% 80%, white, transparent),
+        radial-gradient(1px 1px at 90% 40%, white, transparent),
+        radial-gradient(1px 1px at 15% 75%, white, transparent),
+        radial-gradient(1px 1px at 45% 90%, white, transparent),
+        radial-gradient(1px 1px at 80% 15%, white, transparent),
+        radial-gradient(1px 1px at 25% 35%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 60% 55%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 5%  50%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 95% 70%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 38% 22%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 73% 48%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 55% 68%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(1px 1px at 20% 88%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(2px 2px at 42% 42%, rgba(255,255,255,0.2), transparent),
+        radial-gradient(2px 2px at 85% 25%, rgba(255,255,255,0.2), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================
+       HEADER / NAVBAR
+       ============================================ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 26, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 14px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #a78bfa;
+    }
+
+    nav a {
+      color: #aaa;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    /* ============================================
+       HERO SECTION
+       ============================================ */
+    .hero {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 90px 20px 60px;
+    }
+
+    .hero .tag {
+      display: inline-block;
+      background: rgba(167, 139, 250, 0.15);
+      color: #a78bfa;
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      padding: 5px 14px;
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 .highlight {
+      color: #a78bfa;
+    }
+
+    .hero p {
+      color: #999;
+      font-size: 1rem;
+      max-width: 500px;
+      margin: 0 auto 30px;
+      line-height: 1.7;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: #a78bfa;
+      color: #0a0a1a;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .hero-btn:hover {
+      opacity: 0.85;
+      transform: scale(1.04);
+    }
+
+    /* ============================================
+       MINI SOLAR SYSTEM ANIMATION (hero)
+       ============================================ */
+    .solar-mini {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 50px auto 0;
+    }
+
+    .mini-sun {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle at 35% 35%, #fff4a0, #ffa500 50%, #cc4400);
+      border-radius: 50%;
+      box-shadow: 0 0 25px 10px rgba(255, 160, 0, 0.4);
+    }
+
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .ring-1 { width: 90px;  height: 90px;  }
+    .ring-2 { width: 140px; height: 140px; }
+    .ring-3 { width: 200px; height: 200px; }
+
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+    }
+
+    .dot-1 {
+      width: 10px;
+      height: 10px;
+      background: #aaa;
+      margin: -5px;
+      animation: spin1 3s linear infinite;
+    }
+
+    .dot-2 {
+      width: 14px;
+      height: 14px;
+      background: #4fa7e8;
+      margin: -7px;
+      animation: spin2 7s linear infinite;
+    }
+
+    .dot-3 {
+      width: 11px;
+      height: 11px;
+      background: #c88b3a;
+      margin: -5.5px;
+      animation: spin3 13s linear infinite;
+    }
+
+    @keyframes spin1 {
+      from { transform: rotate(0deg)   translateX(45px)  rotate(0deg);    }
+      to   { transform: rotate(360deg) translateX(45px)  rotate(-360deg); }
+    }
+
+    @keyframes spin2 {
+      from { transform: rotate(0deg)   translateX(70px)  rotate(0deg);    }
+      to   { transform: rotate(360deg) translateX(70px)  rotate(-360deg); }
+    }
+
+    @keyframes spin3 {
+      from { transform: rotate(90deg)  translateX(100px) rotate(-90deg);  }
+      to   { transform: rotate(450deg) translateX(100px) rotate(-450deg); }
+    }
+
+    /* ============================================
+       SHARED SECTION STYLES
+       ============================================ */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 70px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-top {
+      margin-bottom: 40px;
+    }
+
+    .section-top .small-label {
+      font-size: 0.72rem;
+      color: #a78bfa;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-top h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-top p {
+      color: #888;
+      font-size: 0.95rem;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    /* ============================================
+       PLANET CARDS GRID
+       ============================================ */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #111128;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-top {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* planet sphere — size/color set inline via JS */
+    .planet-ball {
+      border-radius: 50%;
+    }
+
+    /* Saturn ring wrapper */
+    .saturn-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .saturn-ring {
+      position: absolute;
+      width: 160%;
+      height: 30px;
+      border-radius: 50%;
+      border: 10px solid rgba(200, 175, 100, 0.4);
+      pointer-events: none;
+      transform: rotateX(72deg);
+    }
+
+    .card-body {
+      padding: 18px 20px 22px;
+    }
+
+    .planet-num {
+      font-size: 0.65rem;
+      color: #666;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .planet-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .planet-desc {
+      font-size: 0.82rem;
+      color: #888;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .facts {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .fact {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fact-val {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e0e0e0;
+    }
+
+    .fact-lbl {
+      font-size: 0.6rem;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 2px;
+    }
+
+    /* ============================================
+       SUN SECTION
+       ============================================ */
+    .sun-section {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 70px 20px;
+    }
+
+    .sun-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .sun-text {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .sun-text .small-label {
+      font-size: 0.72rem;
+      color: #ffa500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .sun-text h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .sun-text p {
+      color: #888;
+      font-size: 0.93rem;
+      line-height: 1.72;
+      margin-bottom: 24px;
+      max-width: 440px;
+    }
+
+    .sun-facts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .sun-fact {
+      background: #111128;
+      border: 1px solid rgba(255, 165, 0, 0.12);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .sun-fact .val {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffc34d;
+    }
+
+    .sun-fact .lbl {
+      font-size: 0.65rem;
+      color: #777;
+      margin-top: 3px;
+    }
+
+    .sun-visual {
+      display: flex;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sun-ball {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 32%, #fff9c0, #ffb300 40%, #e65c00 72%, #9b2a00);
+      box-shadow:
+        0 0 60px 25px rgba(255, 165, 0, 0.3),
+        0 0 120px 50px rgba(255, 80, 0, 0.1);
+      animation: sunpulse 3.5s ease-in-out infinite;
+    }
+
+    @keyframes sunpulse {
+      0%, 100% {
+        box-shadow:
+          0 0 60px 25px rgba(255, 165, 0, 0.3),
+          0 0 120px 50px rgba(255, 80, 0, 0.1);
+      }
+      50% {
+        box-shadow:
+          0 0 80px 35px rgba(255, 165, 0, 0.45),
+          0 0 160px 70px rgba(255, 80, 0, 0.18);
+      }
+    }
+
+    /* ============================================
+       FUN FACTS SECTION
+       ============================================ */
+    .funfacts-section {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 70px 20px;
+    }
+
+    .funfacts-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .funfacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .ff-card {
+      background: #111128;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .ff-emoji {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .ff-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .ff-text {
+      font-size: 0.78rem;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+      padding: 36px 20px;
+      color: #555;
+      font-size: 0.8rem;
+      line-height: 1.8;
+    }
+
+    footer span {
+      color: #a78bfa;
+    }
+
+    .footer-small {
+      margin-top: 8px;
+      font-size: 0.72rem;
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 600px) {
+      nav a {
+        display: none;
+      }
+
+      .sun-inner {
+        flex-direction: column;
+      }
+    }
+
+    /* respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      .dot-1, .dot-2, .dot-3 {
+        animation: none;
+      }
+
+      .sun-ball {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       HEADER
+       ============================================ -->
+  <header>
+    <div class="logo">🌍 The 9 Planets</div>
+    <nav>
+      <a href="#planets">Planets</a>
+    </nav>
+  </header>
+
+  <!-- ============================================
+       HERO SECTION
+       ============================================ -->
+  <div class="hero">
+    <div class="tag">🪐</div>
+    <h1>Exploring the<br><span class="highlight">Solar System</span></h1>
+    <a href="#planets" class="hero-btn">Let's explore 🚀</a>
+
+    <!-- mini solar system animation -->
+    <div class="solar-mini">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+      <div class="mini-sun"></div>
+      <div class="dot dot-1"></div>
+      <div class="dot dot-2"></div>
+      <div class="dot dot-3"></div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       PLANETS SECTION
+       ============================================ -->
+  <div class="section" id="planets">
+    <div class="section-top">
+      <div class="small-label">The Planets</div>
+      <h2>All 9 Planets 🌍</h2>
+    </div>
+
+    <!-- planet cards are injected here by script -->
+    <div class="grid" id="planet-grid"></div>
+  </div>
+
+  <!-- ============================================
+       JAVASCRIPT — builds planet cards dynamically
+       ============================================ -->
+  <script>
+    // All 9 planet data
+    const planets = [
+      {
+        num: "01",
+        name: "Mercury",
+        color: "#a0a0a0",
+        glow: "rgba(160,160,160,0.25)",
+        size: 48,
+        bg: "rgba(160,160,160,0.07)",
+        desc: "Mercury is the smallest planet and the closest to the Sun. It doesn't have a real atmosphere so the temperature swings are absolutely crazy — like from -180°C at night to 430°C during the day. No thank you.",
+        facts: [
+          { v: "88 days",  l: "1 year on Mercury" },
+          { v: "430 °C",   l: "Max temp" },
+          { v: "0 moons",  l: "Moons" }
+        ]
+      },
+      {
+        num: "02",
+        name: "Venus",
+        color: "#e8c97a",
+        glow: "rgba(232,201,122,0.3)",
+        size: 68,
+        bg: "rgba(232,201,122,0.07)",
+        desc: "Venus is covered in thick clouds of sulfuric acid and has a crushing atmosphere. It's basically what would happen if Earth had a really bad day for a few billion years.",
+        facts: [
+          { v: "225 days", l: "1 year on Venus" },
+          { v: "465 °C",   l: "Average temp" },
+          { v: "0 moons",  l: "Moons" }
+        ]
+      },
+      {
+        num: "03",
+        name: "Earth",
+        color: "#4a90d9",
+        glow: "rgba(74,144,217,0.35)",
+        size: 70,
+        bg: "rgba(74,144,217,0.08)",
+        desc: "Home! Earth is the only planet we know of that has liquid water on the surface and life. It has a magnetic field that protects us from solar radiation. We really lucked out.",
+        facts: [
+          { v: "365 days", l: "1 year" },
+          { v: "15 °C",    l: "Average temp" },
+          { v: "1 moon",   l: "Moons" }
+        ]
+      },
+      {
+        num: "04",
+        name: "Mars",
+        color: "#c1440e",
+        glow: "rgba(193,68,14,0.3)",
+        size: 52,
+        bg: "rgba(193,68,14,0.07)",
+        desc: "The Red Planet! Mars has the biggest volcano in the whole solar system (Olympus Mons) and a canyon so long it stretches across the US. There's also a lot of rover activity going on up there right now.",
+        facts: [
+          { v: "687 days", l: "1 year on Mars" },
+          { v: "-65 °C",   l: "Average temp" },
+          { v: "2 moons",  l: "Moons" }
+        ]
+      },
+      {
+        num: "05",
+        name: "Jupiter",
+        color: "#c88b3a",
+        glow: "rgba(200,139,58,0.3)",
+        size: 100,
+        bg: "rgba(200,139,58,0.07)",
+        desc: "Jupiter is a gas giant and absolutely HUGE — you could fit over 1,300 Earths inside it. It has 95 known moons (!) and its gravity actually helps protect the inner planets from asteroids and comets.",
+        facts: [
+          { v: "12 years",  l: "1 year on Jupiter" },
+          { v: "-110 °C",   l: "Cloud top temp" },
+          { v: "95 moons",  l: "Moons" }
+        ]
+      },
+      {
+        num: "06",
+        name: "Saturn",
+        color: "#c9b97a",
+        glow: "rgba(201,185,122,0.3)",
+        size: 88,
+        bg: "rgba(201,185,122,0.06)",
+        hasSaturnRing: true,
+        desc: "Saturn's rings are probably the coolest thing in the solar system. They're made of ice and rock and they're huge but also incredibly thin. Saturn also has 146 moons which is kind of insane.",
+        facts: [
+          { v: "29 years",  l: "1 year on Saturn" },
+          { v: "-140 °C",   l: "Cloud top temp" },
+          { v: "146 moons", l: "Moons" }
+        ]
+      },
+      {
+        num: "07",
+        name: "Uranus",
+        color: "#7de8e8",
+        glow: "rgba(125,232,232,0.25)",
+        size: 76,
+        bg: "rgba(125,232,232,0.06)",
+        desc: "Uranus is tilted so much that it basically orbits the Sun on its side. This means one pole gets sunlight for 42 years straight, then darkness for 42 years. Imagine those seasons.",
+        facts: [
+          { v: "84 years",  l: "1 year on Uranus" },
+          { v: "-195 °C",   l: "Min temp" },
+          { v: "28 moons",  l: "Moons" }
+        ]
+      },
+      {
+        num: "08",
+        name: "Neptune",
+        color: "#3f68e0",
+        glow: "rgba(63,104,224,0.3)",
+        size: 74,
+        bg: "rgba(63,104,224,0.07)",
+        desc: "Neptune is so far from the Sun that one year there is 165 Earth years long. It also has the strongest winds of any planet — over 2,100 km/h. It's basically one giant never-ending storm.",
+        facts: [
+          { v: "165 years", l: "1 year on Neptune" },
+          { v: "-200 °C",   l: "Average temp" },
+          { v: "16 moons",  l: "Moons" }
+        ]
+      },
+      {
+        num: "09",
+        name: "Pluto",
+        color: "#c4a882",
+        glow: "rgba(196,168,130,0.25)",
+        size: 36,
+        bg: "rgba(196,168,130,0.05)",
+        desc: "Okay yes technically Pluto got reclassified as a dwarf planet in 2006 and people were NOT happy about it. I still think it deserves a spot on this list. It has 5 moons and a giant heart shape on its surface which is adorable.",
+        facts: [
+          { v: "248 years", l: "1 year on Pluto" },
+          { v: "-230 °C",   l: "Average temp" },
+          { v: "5 moons",   l: "Moons" }
+        ]
+      }
+    ];
+
+    // Build and inject planet cards
+    const grid = document.getElementById("planet-grid");
+
+    planets.forEach(function(p) {
+
+      // build the facts html
+      const factsHTML = p.facts.map(function(f) {
+        return '<div class="fact">'
+          + '<span class="fact-val">' + f.v + '</span>'
+          + '<span class="fact-lbl">' + f.l + '</span>'
+          + '</div>';
+      }).join("");
+
+      // build sphere (saturn gets a ring wrapper)
+      let sphereHTML;
+      if (p.hasSaturnRing) {
+        sphereHTML =
+          '<div class="saturn-wrap">'
+          + '<div class="saturn-ring"></div>'
+          + '<div class="planet-ball" style="'
+          +   'width:' + p.size + 'px;'
+          +   'height:' + p.size + 'px;'
+          +   'background:' + p.color + ';'
+          +   'box-shadow: 0 0 24px 6px ' + p.glow + ', inset -5px -5px 16px rgba(0,0,0,0.4);'
+          + '"></div>'
+          + '</div>';
+      } else {
+        sphereHTML =
+          '<div class="planet-ball" style="'
+          + 'width:' + p.size + 'px;'
+          + 'height:' + p.size + 'px;'
+          + 'background:' + p.color + ';'
+          + 'box-shadow: 0 0 24px 6px ' + p.glow + ', inset -5px -5px 16px rgba(0,0,0,0.4);'
+          + '"></div>';
+      }
+
+      // build full card and add to grid
+      grid.innerHTML +=
+        '<div class="card">'
+        + '<div class="card-top" style="background:radial-gradient(ellipse at center, ' + p.bg + ' 0%, transparent 70%)">'
+        +   sphereHTML
+        + '</div>'
+        + '<div class="card-body">'
+        +   '<div class="planet-num">PLANET ' + p.num + '</div>'
+        +   '<div class="planet-name">' + p.name + '</div>'
+        +   '<p class="planet-desc">' + p.desc + '</p>'
+        +   '<div class="facts">' + factsHTML + '</div>'
+        + '</div>'
+        + '</div>';
+    });
+  </script>
+
+</body>
+</html>
